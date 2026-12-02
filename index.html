@@ -1,19 +1,36 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pediatric Path Master — learn pediatric pathology by pattern</title>
+    <meta
+      name="description"
+      content="Evidence-based, interactive pediatric pathology course: perinatal and neonatal pathology, pediatric tumors (WHO 5th/6th ed.), IHC and molecular logic, cases, quizzes and spaced-repetition flashcards."
+    />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080b13" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Pediatric Path Master" />
+    <meta property="og:description" content="Interactive, evidence-based pediatric pathology course for residents and fellows." />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pediatric Path Master - Educational platform for pediatric pathology" />
-    <meta name="theme-color" content="#0c4a6e" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <title>Pediatric Path Master</title>
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      ;(function () {
+        var theme = 'system'
+        try {
+          var raw = localStorage.getItem('ppm-progress')
+          if (raw) theme = (JSON.parse(raw).state || {}).theme || 'system'
+        } catch (e) {}
+        var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+      })()
+    </script>
   </head>
-  <body class="antialiased">
+  <body>
     <div id="root"></div>
+    <noscript>Pediatric Path Master needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

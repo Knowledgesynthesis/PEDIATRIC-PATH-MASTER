@@ -4,125 +4,125 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 293 69% 49%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --ring: 199 89% 48%;
-    --radius: 0.5rem;
+    color-scheme: light;
+    --bg: 246 248 251;
+    --surface: 255 255 255;
+    --surface-2: 240 243 248;
+    --surface-3: 226 232 240;
+    --border: 221 227 237;
+    --border-strong: 199 209 223;
+    --fg: 15 23 42;
+    --muted: 65 80 102;
+    --subtle: 96 112 135;
+    --primary: 3 105 161;
+    --primary-solid: 3 105 161;
+    --on-primary: 255 255 255;
+    --primary-soft: 224 242 254;
+    --accent: 109 40 217;
+    --accent-soft: 237 233 254;
+    --success: 21 128 61;
+    --success-soft: 220 252 231;
+    --warning: 161 72 8;
+    --warning-soft: 254 243 199;
+    --danger: 185 28 28;
+    --danger-soft: 254 226 226;
+    --ring: 14 165 233;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 293 69% 49%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --ring: 199 89% 48%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    color-scheme: dark;
+    --bg: 8 11 19;
+    --surface: 15 20 31;
+    --surface-2: 22 29 44;
+    --surface-3: 33 42 60;
+    --border: 36 46 64;
+    --border-strong: 56 69 92;
+    --fg: 234 239 247;
+    --muted: 165 178 199;
+    --subtle: 130 145 168;
+    --primary: 56 189 248;
+    --primary-solid: 56 189 248;
+    --on-primary: 4 12 24;
+    --primary-soft: 11 40 61;
+    --accent: 167 139 250;
+    --accent-soft: 38 28 72;
+    --success: 74 222 128;
+    --success-soft: 13 45 29;
+    --warning: 251 191 36;
+    --warning-soft: 50 37 9;
+    --danger: 248 113 113;
+    --danger-soft: 57 20 23;
+    --ring: 56 189 248;
   }
 
   html {
-    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
   }
 
-  /* Custom scrollbar for dark mode */
-  .dark ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  body {
+    @apply bg-bg text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
   }
 
-  .dark ::-webkit-scrollbar-track {
-    background: hsl(var(--background));
+  ::selection {
+    background: rgb(var(--ring) / 0.28);
   }
 
-  .dark ::-webkit-scrollbar-thumb {
-    background: hsl(var(--muted));
-    border-radius: 4px;
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
-  .dark ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--muted-foreground));
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border-strong)) transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-border-strong bg-surface-2 px-1 font-sans text-[11px] font-medium text-muted;
+  }
+  .link {
+    @apply font-medium text-primary underline decoration-primary/30 underline-offset-2 transition-colors hover:decoration-primary;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.08em] text-subtle;
   }
 }
 
 @layer utilities {
-  .bg-background {
-    background-color: hsl(var(--background));
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
-
-  .text-foreground {
-    color: hsl(var(--foreground));
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-
-  .border-border {
-    border-color: hsl(var(--border));
-  }
-
-  .text-muted-foreground {
-    color: hsl(var(--muted-foreground));
-  }
-
-  .bg-card {
-    background-color: hsl(var(--card));
-  }
-
-  .text-card-foreground {
-    color: hsl(var(--card-foreground));
-  }
-
-  .bg-primary {
-    background-color: hsl(var(--primary));
-  }
-
-  .text-primary {
-    color: hsl(var(--primary));
-  }
-
-  .bg-secondary {
-    background-color: hsl(var(--secondary));
-  }
-
-  .text-secondary-foreground {
-    color: hsl(var(--secondary-foreground));
-  }
-
-  .bg-muted {
-    background-color: hsl(var(--muted));
-  }
-
-  .ring-ring {
-    --tw-ring-color: hsl(var(--ring));
+  .no-scrollbar {
+    scrollbar-width: none;
   }
 }

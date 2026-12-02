@@ -1,55 +1,59 @@
-import { Routes, Route } from 'react-router-dom'
-import { useEffect } from 'react'
-import { useThemeStore } from './store/themeStore'
-import Layout from './components/Layout'
+import { Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { AppShell } from './components/layout/AppShell'
+import { Spinner } from './components/ui/primitives'
+import { legacyRedirects } from './content/registry'
+import { lazyWithReload } from './lib/lazy'
+import { useApplyTheme } from './lib/theme'
 import Home from './pages/Home'
-import Development from './pages/Development'
-import Perinatal from './pages/Perinatal'
-import Neonatal from './pages/Neonatal'
-import SRBCT from './pages/SRBCT'
-import PedTumors from './pages/PedTumors'
-import PedsGiGu from './pages/PedsGiGu'
-import SoftTissue from './pages/SoftTissue'
-import LiverTumors from './pages/LiverTumors'
-import Autopsy from './pages/Autopsy'
-import IhcMolecular from './pages/IhcMolecular'
-import Pitfalls from './pages/Pitfalls'
-import Cases from './pages/Cases'
-import Assessment from './pages/Assessment'
-import Settings from './pages/Settings'
 
-function App() {
-  const { theme } = useThemeStore()
+const ModulePage = lazyWithReload(() => import('./pages/ModulePage'))
+const ToolsPage = lazyWithReload(() => import('./pages/ToolsPage'))
+const ToolPage = lazyWithReload(() => import('./pages/ToolPage'))
+const PracticePage = lazyWithReload(() => import('./pages/PracticePage'))
+const QuizPage = lazyWithReload(() => import('./pages/QuizPage'))
+const CasesPage = lazyWithReload(() => import('./pages/CasesPage'))
+const CasePage = lazyWithReload(() => import('./pages/CasePage'))
+const FlashcardsPage = lazyWithReload(() => import('./pages/FlashcardsPage'))
+const GlossaryPage = lazyWithReload(() => import('./pages/GlossaryPage'))
+const ReferencesPage = lazyWithReload(() => import('./pages/ReferencesPage'))
+const SettingsPage = lazyWithReload(() => import('./pages/SettingsPage'))
+const NotFound = lazyWithReload(() => import('./pages/NotFound'))
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
-  }, [theme])
-
-  return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/development" element={<Development />} />
-        <Route path="/perinatal" element={<Perinatal />} />
-        <Route path="/neonatal" element={<Neonatal />} />
-        <Route path="/srbct" element={<SRBCT />} />
-        <Route path="/ped-tumors" element={<PedTumors />} />
-        <Route path="/peds-gi-gu" element={<PedsGiGu />} />
-        <Route path="/soft-tissue" element={<SoftTissue />} />
-        <Route path="/liver-tumors" element={<LiverTumors />} />
-        <Route path="/autopsy" element={<Autopsy />} />
-        <Route path="/ihc-molecular" element={<IhcMolecular />} />
-        <Route path="/pitfalls" element={<Pitfalls />} />
-        <Route path="/cases" element={<Cases />} />
-        <Route path="/assessment" element={<Assessment />} />
-        <Route path="/settings" element={<Settings />} />
-      </Routes>
-    </Layout>
-  )
+    if (hash) return // module pages scroll to anchors once their content has loaded
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  }, [pathname, hash])
+  return null
 }
 
-export default App
+export default function App() {
+  useApplyTheme()
+  return (
+    <AppShell>
+      <ScrollManager />
+      <Suspense fallback={<div className="px-6 py-10"><Spinner /></div>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {Object.entries(legacyRedirects).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
+          <Route path="/tools" element={<ToolsPage />} />
+          <Route path="/tools/:toolId" element={<ToolPage />} />
+          <Route path="/practice" element={<PracticePage />} />
+          <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/cases" element={<CasesPage />} />
+          <Route path="/cases/:caseId" element={<CasePage />} />
+          <Route path="/flashcards" element={<FlashcardsPage />} />
+          <Route path="/glossary" element={<GlossaryPage />} />
+          <Route path="/references" element={<ReferencesPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/:moduleId" element={<ModulePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </AppShell>
+  )
+}
